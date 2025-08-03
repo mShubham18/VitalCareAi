@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HealthPredictor AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-white font-sans">
+
+  <!-- Navbar -->
+  <nav class="bg-gray-800 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <h1 class="text-2xl font-bold text-purple-400">HealthPredictor</h1>
+      <ul class="flex space-x-6 items-center">
+        <li><a href="#hero" class="hover:text-purple-400">Home</a></li>
+        
+        <!-- Dropdown Menu -->
+        <li class="relative group">
+          <button class="hover:text-purple-400 focus:outline-none">Services ▾</button>
+          <ul class="absolute bg-gray-700 text-white rounded mt-2 w-56 hidden group-hover:flex group-hover:flex-col z-10">
+            <li><a href="/service" class="block px-4 py-2 hover:bg-purple-600">Kidney Classifier</a></li>
+            <li><a href="/skin" class="block px-4 py-2 hover:bg-purple-600">Skin Classifier</a></li>
+            <li><a href="/diabetes" class="block px-4 py-2 hover:bg-purple-600">Diabetes Prediction</a></li>
+          </ul>
+        </li>
+
+        <li><a href="#contact" class="hover:text-purple-400">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="text-center py-24 bg-gradient-to-r from-purple-700 via-purple-900 to-black">
+    <h2 class="text-5xl font-bold mb-6">AI Health Diagnostics, Instantly</h2>
+    <p class="max-w-xl mx-auto text-lg text-gray-300 mb-8">
+      Access powerful AI models to predict health risks and conditions within seconds.
+    </p>
+    <a href="#services" class="px-8 py-3 bg-purple-600 hover:bg-purple-700 text-white rounded-lg text-lg">
+      Get Started
+    </a>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="py-20 bg-gray-900">
+    <div class="max-w-6xl mx-auto text-center mb-12">
+      <h3 class="text-3xl font-bold mb-2">Our Health AI Models</h3>
+      <p class="text-gray-400">Choose a model to explore health diagnostics and predictions.</p>
+    </div>
+    <div class="flex flex-col md:flex-row justify-center items-center gap-10 px-6">
+      <!-- Card 1 -->
+      <div class="bg-gray-800 rounded-xl shadow-lg p-6 w-full md:w-1/3 hover:shadow-purple-600 transition">
+        <h4 class="text-2xl font-semibold mb-4">Kidney Disease Classifier</h4>
+        <p class="text-gray-400 mb-6">Analyze medical metrics to detect chronic kidney disease risk.</p>
+        <a href="/service" class="inline-block px-5 py-2 bg-purple-600 hover:bg-purple-700 rounded">Try Now</a>
+      </div>
+      <!-- Card 2 -->
+      <div class="bg-gray-800 rounded-xl shadow-lg p-6 w-full md:w-1/3 hover:shadow-purple-600 transition">
+        <h4 class="text-2xl font-semibold mb-4">Skin Disease Classifier</h4>
+        <p class="text-gray-400 mb-6">Upload skin images for fast AI-based dermatological analysis.</p>
+        <a href="/skin" class="inline-block px-5 py-2 bg-purple-600 hover:bg-purple-700 rounded">Try Now</a>
+      </div>
+      <!-- Card 3 -->
+      <div class="bg-gray-800 rounded-xl shadow-lg p-6 w-full md:w-1/3 hover:shadow-purple-600 transition">
+        <h4 class="text-2xl font-semibold mb-4">Diabetes Prediction</h4>
+        <p class="text-gray-400 mb-6">Enter health data to evaluate your diabetes risk score.</p>
+        <a href="/diabetes" class="inline-block px-5 py-2 bg-purple-600 hover:bg-purple-700 rounded">Try Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="bg-gray-800 py-16">
+    <div class="max-w-5xl mx-auto px-4 text-center">
+      <h3 class="text-3xl font-bold mb-6">Why Use HealthPredictor?</h3>
+      <div class="grid md:grid-cols-3 gap-10 mt-8">
+        <div>
+          <h4 class="text-xl font-semibold mb-2">AI Accuracy</h4>
+          <p class="text-gray-400">Powered by trained models with high diagnostic precision.</p>
+        </div>
+        <div>
+          <h4 class="text-xl font-semibold mb-2">Fast Results</h4>
+          <p class="text-gray-400">Get instant predictions—no waiting, no queues.</p>
+        </div>
+        <div>
+          <h4 class="text-xl font-semibold mb-2">Private & Secure</h4>
+          <p class="text-gray-400">We never store your data. All processing happens securely.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="py-20 bg-gray-900">
+    <div class="max-w-6xl mx-auto px-4 text-center">
+      <h3 class="text-3xl font-bold mb-6">How It Works</h3>
+      <div class="grid md:grid-cols-3 gap-8 mt-10">
+        <div class="bg-gray-800 p-6 rounded-lg shadow-md">
+          <h4 class="text-xl font-semibold mb-2">1. Select a Model</h4>
+          <p class="text-gray-400">Choose the health model you want to use: kidney, skin, or diabetes.</p>
+        </div>
+        <div class="bg-gray-800 p-6 rounded-lg shadow-md">
+          <h4 class="text-xl font-semibold mb-2">2. Provide Input</h4>
+          <p class="text-gray-400">Upload files or enter health data into our secure form.</p>
+        </div>
+        <div class="bg-gray-800 p-6 rounded-lg shadow-md">
+          <h4 class="text-xl font-semibold mb-2">3. Get Predictions</h4>
+          <p class="text-gray-400">Receive instant, AI-generated results and insights.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="py-16 bg-gray-800">
+    <div class="max-w-4xl mx-auto text-center px-6">
+      <h3 class="text-3xl font-bold mb-6">Frequently Asked Questions</h3>
+      <div class="text-left space-y-6">
+        <div>
+          <h4 class="text-xl font-semibold text-purple-400">Is this tool a replacement for doctors?</h4>
+          <p class="text-gray-400">No. Our models are designed to support early insights and should be followed up with professional consultation.</p>
+        </div>
+        <div>
+          <h4 class="text-xl font-semibold text-purple-400">Do you store my personal data?</h4>
+          <p class="text-gray-400">No. Your inputs are never saved or shared. We value your privacy.</p>
+        </div>
+        <div>
+          <h4 class="text-xl font-semibold text-purple-400">Is this service free?</h4>
+          <p class="text-gray-400">Yes! Our models are freely available for use and experimentation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact" class="bg-gray-900 text-center py-10 border-t border-gray-700">
+    <p class="text-gray-400">© 2025 HealthPredictor AI. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kidney Disease Classification</title>
+    <link rel="shortcut icon" href="" />
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+
+    <style>
+        body {
+            background-color: #1e1e2f;
+            color: #f8f8f2;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding-top: 70px;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: #2a2e3e;
+        }
+
+        .navbar-brand, .nav-link {
+            color: #f8f8f2 !important;
+        }
+
+        .nav-link:hover {
+            color: #cd0b4c !important;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2a2e3e;
+            color: #d1c4e9;
+            text-align: center;
+            padding: 10px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 10px 20px;
+            background-color: #cd0b4c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 15px;
+            margin: 10px;
+        }
+
+        .btn:hover {
+            background-color: #a80038;
+        }
+
+        /* Custom Components */
+        .iupload h3 {
+            color: #f8f8f2;
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        .img-part, .res-part, .res-part2 {
+            background-color: #2a2e3e;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .image-part {
+            border: 1px solid #7e57c2;
+            width: 100%;
+            height: 300px;
+            position: relative;
+        }
+
+        .image-part img,
+        #video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+        }
+
+        .result-box {
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .result-normal {
+            background-color: #388e3c;
+            color: white;
+            text-align: center;
+        }
+
+        .result-tumor {
+            background-color: #c62828;
+            color: white;
+            text-align: center;
+        }
+
+        .hero {
+            background-color: #512da8;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 30px auto;
+            width: 70%;
+            text-align: center;
+            color: #f8f8f2;
+        }
+
+        a.btn {
+            background-color: #7e57c2;
+        }
+
+        a.btn:hover {
+            background-color: #5e35b1;
+        }
+
+        @media (max-width: 768px) {
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('home') }}">Kidney Classifier</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item"><a href="{{ url_for('home') }}" class="nav-link">Home</a></li>
+                    <li class="nav-item"><a href="{{ url_for('predictRoute') }}" class="nav-link">Predict</a></li>
+                    <li class="nav-item"><a href="https://github.com/mShubham18/Kidney-Disease-Classifier-DL" class="nav-link" target="_blank">GitHub</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container">
+        <section class="iupload">
+            <h3 class="text-center">Kidney Disease Classification</h3>
+            <div class="row row-equal">
+                <div class="img-part col-md-6">
+                    <div class="image-part">
+                        <video autoplay id="video" poster="https://img.freepik.com/free-vector/group-young-people-posing-photo_52683-18824.jpg"></video>
+                        <img src="" id="photo" style="display: none;">
+                        <canvas id="canvas" style="display: none;"></canvas>
+                    </div>
+                    <div class="text-center mt-3">
+                        <form id="upload-data">
+                            <div class="input-group">
+                                <button type="button" class="btn" id="uload">Upload</button>
+                                <button id="send" type="button" class="btn">Predict</button>
+                            </div>
+                            <input type="hidden" class="form-control" id="url" value="../predict"/>
+                            <input name="upload" type="file" id="fileinput" style="display: none;"/>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <h5 class="text-center">Important:</h5>
+                    <p style="font-size: 15px;">
+                        This ML model analyzes CT scans to detect signs of kidney disease. While it is trained on a large dataset, predictions should always be reviewed by a medical professional for confirmation.
+                    </p>
+                    <h5 class="text-center">Prediction Results:</h5>
+                    <div class="res-part">
+                        <div class="jsonRes"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>Want to learn more?</h1>
+        <p>Dive into the mechanisms powering this project.</p>
+        <a href="{{ url_for('home') }}" class="btn">Know More</a>
+    </div>
+
+    <!-- Footer -->
+    <footer>

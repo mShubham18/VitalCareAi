@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Skin Disease Predictor</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            padding: 50px;
+            background: linear-gradient(to right, #e0eafc, #cfdef3);
+            margin: 0;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 15px;
+            display: inline-block;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            max-width: 600px;
+            width: 100%;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        input[type="file"] {
+            padding: 10px;
+            margin-top: 10px;
+            border: 2px dashed #999;
+            border-radius: 8px;
+            background: #fafafa;
+            cursor: pointer;
+            width: 90%;
+        }
+
+        button {
+            background: #007BFF;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 20px;
+            transition: background 0.3s ease;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        p {
+            font-size: 16px;
+            color: #555;
+        }
+
+        .intro, .tips {
+            margin-top: 30px;
+            text-align: left;
+        }
+
+        .intro h3, .tips h3 {
+            color: #007BFF;
+            margin-bottom: 10px;
+        }
+
+        .tips ul {
+            text-align: left;
+            padding-left: 20px;
+            color: #444;
+        }
+
+        .tips li {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Upload a Skin Image</h2>
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="image" accept="image/*" required>
+            <br>
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if image_url %}
+            <h3>Uploaded Image:</h3>
+            <img src="{{ image_url }}" alt="Uploaded Image">
+        {% endif %}
+
+        {% if prediction %}
+            <h3>Prediction:</h3>
+            <p><strong>{{ prediction }}</strong></p>
+        {% endif %}
+
+        <div class="intro">
+            <h3>About This Tool</h3>
+            <p>This AI-powered predictor analyzes skin images to detect possible skin diseases. It's not a substitute for medical advice but can assist in early awareness.</p>
+        </div>
+
+        <div class="tips">
+            <h3>Image Upload Tips:</h3>
+            <ul>
+                <li>Ensure the image is clear and focused.</li>
+                <li>Good lighting helps with accurate prediction.</li>
+                <li>Avoid multiple skin regions in one image.</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
+ app.py
